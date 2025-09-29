@@ -40,13 +40,13 @@ public class UnirestConfig {
     private ResourceLoader resourceLoader;
 
     @Bean
+    @Profile("prod")
     public UnirestInstance unirestDevInstance() {
         return Unirest.spawnInstance();
     }
 
     @Bean
-    @Profile("dev")
-    @Primary
+    @Profile("prod")
     public UnirestInstance unirestInstance() throws IOException {
 
         LOGGER.warn("Initializing SSL configuration...");
