@@ -1,0 +1,15 @@
+services:
+  server-side-application:
+    build: .
+    restart: always
+    ports:
+      - "8443:8443"
+    environment:
+      JAVA_OPTS: "-Xms512m -Xmx1024m"
+      KEYSTORE_PATH: /app/certs/server.keystore.p12
+      KEYSTORE_PASSWORD: secret
+      TRUSTSTORE_PATH: /app/certs/truststore.jks
+      TRUSTSTORE_PASSWORD: secret
+      SPRING_PROFILES_ACTIVE: dev
+    volumes:
+      - ./src/main/resources/certs:/app/certs:ro
